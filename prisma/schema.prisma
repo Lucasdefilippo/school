@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Professor {
+  id         Int       @id @unique @default(autoincrement())
+  first_name String    @db.VarChar(50)
+  last_name  String    @db.VarChar(50)
+  email      String    @unique @db.VarChar(50)
+  password   String    @db.VarChar(100)
+  created    DateTime  @db.Timestamp()
+  updated    DateTime  @db.Timestamp()
+  Aluno      Student[]
+}
+
+model Responsible {
+  id         Int       @id @unique @default(autoincrement())
+  first_name String    @db.VarChar(50)
+  last_name  String    @db.VarChar(50)
+  cpf        Int       @unique
+  email      String    @db.VarChar(50)
+  password   String    @db.VarChar(100)
+  filhos_id  String[]
+  filhos     Student[]
+  created    DateTime  @db.Timestamp()
+  updated    DateTime  @db.Timestamp()
+}
+
+model Student {
+  id             Int         @id @unique @default(autoincrement())
+  first_name     String      @db.VarChar(50)
+  last_name      String      @db.VarChar(50)
+  teacher_id     Int
+  teacher        Professor   @relation(fields: [teacher_id], references: [id])
+  responsible_id Int
+  responsible    Responsible @relation(fields: [responsible_id], references: [id])
+  value          Decimal     @db.Decimal(10, 2)
+  expiration_day Int
+  created        DateTime    @db.Timestamp()
+  updated        DateTime    @db.Timestamp()
+}
