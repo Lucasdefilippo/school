@@ -1,0 +1,24 @@
+{
+    "name": "school",
+    "version": "1.0.0",
+    "description": "Project created for learning and add in my CV",
+    "main": "index.ts",
+    "type": "module",
+    "scripts": {},
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@prisma/adapter-pg": "^7.3.0",
+        "@prisma/client": "^7.3.0",
+        "dotenv": "^17.2.3",
+        "eslint": "^9.39.2",
+        "express": "^5.2.1",
+        "pg": "^8.18.0",
+        "prettier": "^3.8.1"
+    },
+    "devDependencies": {
+        "@types/node": "^25.2.0",
+        "@types/pg": "^8.16.0",
+        "prisma": "^7.3.0"
+    }
+}
